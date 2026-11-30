@@ -381,7 +381,7 @@ test('von Neumann conserves pairs: bits kept + discarded pairs = pairs read', as
 
   // Throughput is that quotient, and it sits near the theoretical p(1−p).
   expect(pick(vn, 'Throughput').value).toBe(pct(kept / total))
-  expect(pick(vn, 'Throughput').note).toBe(`expected ≈ p(1−p) = ${pct(p * (1 - p))}`)
+  expect(pick(vn, 'Throughput').note).toBe('model expected (1−q)p(1−p) = 24.9%')
   expect(kept / total).toBeGreaterThan(0)
   expect(kept / total).toBeLessThan(0.5)
 
@@ -392,11 +392,13 @@ test('von Neumann conserves pairs: bits kept + discarded pairs = pairs read', as
 
   // The bias verdict is a statement about the number printed beside it — it
   // passes exactly when that number is within 3 points of 50%, and says
-  // "small sample" rather than PASS when it is not.
+  // a warning rather than PASS when it is not. Allow for display rounding.
   const boxes = await verdicts(page, '#vn-verdicts')
-  const within = Math.abs(outBias - 0.5) < 0.03
+  const within = /^✓ PASS/.test(boxes[0].main)
+  if (Math.abs(outBias - 0.5) < 0.0295) expect(within).toBe(true)
+  if (Math.abs(outBias - 0.5) > 0.0305) expect(within).toBe(false)
   expect(boxes[0].main).toBe(
-    within ? `✓ PASS — ${pct(outBias)} ones` : `⚠ ${pct(outBias)} ones (small sample)`,
+    within ? `✓ PASS — ${pct(outBias)} ones` : `⚠ ${pct(outBias)} ones — outside this lab’s tolerance`,
   )
   expect(boxes[0].cls).toContain(within ? 'ok' : 'warn')
 })
@@ -463,10 +465,11 @@ test('a streaky source passes the bias check while the dependence verdict reject
   // reported an 80%-sticky source. A control may not contradict its own model.
   expect(await page.locator('#src-corr').inputValue()).toBe('80')
   expect(await text(page, '#src-corr-out')).toBe('80%')
+  await expect(page.locator('label[for="src-corr"]')).toContainText('chance to copy the previous bit')
 
   // README, exhibit 3: "the bias check still passes while the security verdict
   // rejects". The debiased stream is only ~200 bits, so on a minority of draws
-  // its own frequency check reads "small sample" — re-emit until the promised
+  // its frequency check falls outside tolerance — re-emit until the promised
   // pair of verdicts co-occurs. Failing every attempt would mean the lesson
   // itself stopped working.
   let boxes = await verdicts(page, '#vn-verdicts')
@@ -481,7 +484,7 @@ test('a streaky source passes the bias check while the dependence verdict reject
   expect(boxes[1].main).toMatch(/^✕ dependence detected — predictor guesses [\d.]+% of output bits$/)
   expect(boxes[1].cls).toContain('alarm')
   // The UI names the cause rather than just colouring a box red.
-  expect(boxes[1].note).toContain('von Neumann fixes bias, not correlation')
+  expect(boxes[1].note).toContain('Pair filtering alone does not guarantee independent output')
   // The verdict's own number clears the threshold it claims to have crossed.
   expect(num(boxes[1].main)).toBeGreaterThan(55)
 
@@ -491,7 +494,8 @@ test('a streaky source passes the bias check while the dependence verdict reject
   const tp = await statGrid(page, '#tp-stats')
   expect(num(/predictor ([\d.]+)%/.exec(pick(tp, 'Observed sample').note)![1])).toBeGreaterThan(80)
   const expected = num(/= ([\d.]+)%/.exec(pick(vn, 'Throughput').note)![1])
-  expect(num(pick(vn, 'Throughput').value)).toBeLessThan(expected)
+  expect(expected).toBe(5.0)
+  expect(num(pick(vn, 'Throughput').value)).toBeLessThan(10)
 
   // Restoring independence clears the alarm — no stale REJECT over a fixed source.
   await page.locator('#vn-fix').click()
@@ -520,7 +524,7 @@ test('the entropy budget, its bar and the LHL receipt are one consistent ledger'
     // The margin is the subtraction it claims to be, and ε is that margin's
     // exact LHL bound — not an independently drifting number.
     expect(pick(tp, 'Security margin').value).toBe(`${fmt(k - m, 1)} bits`)
-    expect(pick(tp, 'Distance from uniform').value).toBe(sci(lhlEpsilon(k, m)))
+    expect(pick(tp, 'Upper bound on distance from uniform').value).toBe(sci(lhlEpsilon(k, m)))
 
     // The budget bar's accessible description quotes the same three numbers.
     const label = (await page.locator('#tp-budget').getAttribute('aria-label')) ?? ''
@@ -541,7 +545,7 @@ test('the accept / warn / reject policy lines land on the right side of ε', asy
 
     if (eps <= Math.pow(2, -32)) {
       expect(box.cls, `m=${m}`).toContain('ok')
-      expect(box.main).toBe(`✓ ε ≤ ${sci(eps)} — below this lab’s 2⁻³² accept line`)
+      expect(box.main).toBe(`✓ ε ≤ ${sci(eps)} — at or below this lab’s 2⁻³² accept line`)
     } else if (eps <= Math.pow(2, -10)) {
       expect(box.cls, `m=${m}`).toContain('warn')
       expect(box.main).toBe(`⚠ ε ≤ ${sci(eps)} — thin margin under this lab’s policy`)
@@ -565,7 +569,7 @@ test('overdrawing the budget is refused, and the overdraft is named', async ({ p
 
   const tp = await statGrid(page, '#tp-stats')
   expect(num(pick(tp, 'Security margin').value)).toBeLessThan(0)
-  expect(pick(tp, 'Distance from uniform').value).toBe('≥ 1 (vacuous)')
+  expect(pick(tp, 'Upper bound on distance from uniform').value).toBe('Vacuous (bound ≥ 1)')
   expect(lhlEpsilon(k, m)).toBeGreaterThanOrEqual(1)
 
   const label = (await page.locator('#tp-budget').getAttribute('aria-label')) ?? ''
@@ -577,7 +581,7 @@ test('overdrawing the budget is refused, and the overdraft is named', async ({ p
   expect(boxes[0].main).toBe(`${m} bits output ✓`)
   expect(boxes[1].cls).toContain('alarm')
   expect(boxes[1].main).toBe('✕ REJECT — the bound is vacuous')
-  expect(boxes[1].note).toContain('the accounting, not the appearance, is the verdict')
+  expect(boxes[1].note).toContain('This decision applies to the selected length')
 })
 
 test('extraction emits exactly m bits and row 0 reproduces the first of them', async ({ page }) => {
@@ -608,6 +612,37 @@ test('extraction emits exactly m bits and row 0 reproduces the first of them', a
 
     // The matrix corner renders min(12, m) rows of 28 cells.
     await expect(page.locator('#tp-matrix rect')).toHaveCount(Math.min(12, m) * 28)
+  }
+})
+
+test('changing extraction length clears the old output, matrix and result', async ({ page }) => {
+  await page.locator('#tp-extract').click()
+  await expect(page.locator('#tp-output')).toContainText('128 bits from 256 raw bits')
+
+  await page.locator('#tp-m').fill('256')
+  await expect(page.locator('#tp-output')).toContainText('Output length changed')
+  await expect(page.locator('#tp-matrix rect')).toHaveCount(0)
+  await expect(page.locator('#tp-row0')).toBeEmpty()
+  const boxes = await verdicts(page, '#tp-verdicts')
+  expect(boxes[0].note).toContain('Not extracted yet')
+  expect(boxes[1].main).toBe('✕ REJECT — the bound is vacuous')
+
+  await page.locator('#tp-extract').click()
+  await expect(page.locator('#tp-output')).toContainText('256 bits from 256 raw bits')
+})
+
+test('no retained bits produces no bias estimate or positive diagnostic', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'getRandomValues', {
+      value: (values: Uint32Array) => values.fill(0),
+    })
+  })
+  await page.reload()
+  await expect(page.locator('#vn-out')).toHaveText('(no pairs survived)')
+  expect(pick(await statGrid(page, '#vn-stats'), 'Output bias').value).toBe('—')
+  for (const box of await verdicts(page, '#vn-verdicts')) {
+    expect(box.main).toBe('— not enough retained bits to score')
+    expect(box.cls).not.toContain('ok')
   }
 })
 
@@ -771,7 +806,7 @@ test('a dead source is charged zero entropy by every panel that reports on it', 
   // Panel 4: the budget is empty, so any m at all is an overdraft.
   const tp = await statGrid(page, '#tp-stats')
   expect(pick(tp, 'Model min-entropy in').value).toBe('0.0 bits')
-  expect(pick(tp, 'Distance from uniform').value).toBe('≥ 1 (vacuous)')
+  expect(pick(tp, 'Upper bound on distance from uniform').value).toBe('Vacuous (bound ≥ 1)')
   expect((await verdicts(page, '#tp-verdicts'))[1].main).toBe('✕ REJECT — the bound is vacuous')
 })
 

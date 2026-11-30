@@ -19,9 +19,10 @@ export function initToeplitzPanel(root: HTMLElement): void {
     <h2 id="toeplitz-h">Toeplitz extraction — trading quantity for uniformity, with a receipt</h2>
     <p class="lede">
       A Toeplitz matrix over GF(2) is a 2-universal hash: multiply your n dirty bits by a random
-      m×n matrix and the Leftover Hash Lemma guarantees the m output bits are within statistical
-      distance ε of uniform — <em>provided</em> m stays below the min-entropy k of the input
-      <em>distribution</em>. That k comes from the configured source model (the exact probability
+      m×n matrix chosen uniformly and independently of the input. The Leftover Hash Lemma
+      bounds the statistical distance of the output with its public seed from uniform output
+      with an independent seed. Shorter output gives a stronger upper bound at the same input
+      min-entropy k. That k comes from the configured source model (the exact probability
       of its single most likely ${N}-bit path), never from statistics measured on the sample being
       extracted — measuring your own input and calling it a guarantee is the classic accounting
       sin. The multiply below is a real GF(2) matrix–vector product on the first ${N} bits of the
@@ -66,9 +67,9 @@ export function initToeplitzPanel(root: HTMLElement): void {
       <summary>The Leftover Hash Lemma receipt, line by line</summary>
       <div>
         <p><span class="formula">ε(k, m) = ½·√(2^(m−k))</span> &nbsp;solved exactly for m:&nbsp;
-           <span class="formula">distance ≤ ε ⟺ m ≤ k + 2 − 2·log₂(1/ε)</span></p>
+           <span class="formula">lemma’s bound ≤ target ε ⟺ m ≤ k + 2 − 2·log₂(1/ε)</span></p>
         <p class="note">
-          One convention, carried through code, tests, and this page. (The folk rule
+          This solves for the lemma’s upper bound. The actual distance can be smaller. (The rule
           m ≤ k − 2·log₂(1/ε) is the same statement with an extra 2-bit safety margin — it
           guarantees distance ≤ ε/2.) Three consequences, all visible above. (1) <strong>You
           cannot extract more than you have:</strong> as m approaches k the guarantee evaporates —
@@ -120,8 +121,8 @@ export function initToeplitzPanel(root: HTMLElement): void {
         <span class="value">${m}</span></div>
       <div class="stat"><span class="label">Security margin k − m</span>
         <span class="value">${fmt(margin, 1)} bits</span></div>
-      <div class="stat"><span class="label">Distance from uniform ε ≤</span>
-        <span class="value">${eps >= 1 ? '≥ 1 (vacuous)' : sci(eps)}</span></div>
+      <div class="stat"><span class="label">Upper bound on distance from uniform</span>
+        <span class="value">${eps >= 1 ? 'Vacuous (bound ≥ 1)' : sci(eps)}</span></div>
       <div class="stat"><span class="label">Observed sample (diagnostics only)</span>
         <span class="value">p̂ = ${pct(pHat)}</span>
         <span class="note">bias-only H∞(p̂) = ${fmt(minEntropy(pHat))}/bit; first-order predictor
@@ -147,14 +148,14 @@ export function initToeplitzPanel(root: HTMLElement): void {
         <p class="vb-title">Policy verdict on the lemma’s bound</p>
         <p class="vb-main">${
           level === 'ok'
-            ? `✓ ε ≤ ${sci(eps)} — below this lab’s 2⁻³² accept line`
+            ? `✓ ε ≤ ${sci(eps)} — at or below this lab’s 2⁻³² accept line`
             : level === 'warn'
               ? `⚠ ε ≤ ${sci(eps)} — thin margin under this lab’s policy`
               : `✕ REJECT — ${eps >= 1 ? 'the bound is vacuous' : `ε ≤ ${sci(eps)} is far above the accept line`}`
         }</p>
         <p class="vb-note">${
           level === 'alarm'
-            ? `You demanded m = ${m} bits from k = ${fmt(k, 1)} bits of model min-entropy. The output below still looks perfectly random — that is exactly why the accounting, not the appearance, is the verdict.`
+            ? `You demanded m = ${m} bits from k = ${fmt(k, 1)} bits of model min-entropy. This decision applies to the selected length. The appearance of extracted bits cannot establish their distribution.`
             : `The lemma supplies the bound; the 2⁻³²/2⁻¹⁰ lines are this lab’s teaching policy, not part of the theorem. Margin ${fmt(margin, 1)} bits ⇒ ε ≤ ½·2^−${fmt(margin / 2, 1)}.`
         }</p>
       </div>
@@ -260,13 +261,17 @@ export function initToeplitzPanel(root: HTMLElement): void {
     `
   }
 
-  mSlider.addEventListener('input', renderAccounting)
-  $('#tp-extract', root).addEventListener('click', extract)
-  subscribe(() => {
+  function clearExtraction(message: string): void {
     last = null
-    $('#tp-output', root).textContent = '(stream changed — press “Draw fresh seed & extract”)'
+    $('#tp-output', root).textContent = message
     $('#tp-matrix', root).innerHTML = ''
     $('#tp-row0', root).textContent = ''
     renderAccounting()
-  })
+  }
+
+  mSlider.addEventListener('input', () =>
+    clearExtraction('(Output length changed — press “Draw fresh seed & extract”)'),
+  )
+  $('#tp-extract', root).addEventListener('click', extract)
+  subscribe(() => clearExtraction('(stream changed — press “Draw fresh seed & extract”)'))
 }

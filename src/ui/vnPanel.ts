@@ -11,13 +11,13 @@ export function initVNPanel(root: HTMLElement): void {
     root,
     `
     <p class="kicker">3 · Headline — the classic fix, and its honest limit</p>
-    <h2 id="vn-h">Von Neumann debiasing: perfect balance, brutal cost, wrong assumption</h2>
+    <h2 id="vn-h">Von Neumann debiasing: fair output under a fixed independent bias</h2>
     <p class="lede">
       Von Neumann’s 1951 trick reads bit <em>pairs</em>: opposite pairs are kept (their order is
-      the coin flip), equal pairs are thrown away. For independent bits this is exactly unbiased at
-      any bias — but it keeps only 2p(1−p) of pairs, and it silently assumes independence. Step
-      through real pairs from the stream above, then make the source streaky and see what the
-      debiaser misses.
+      the coin flip), equal pairs are thrown away. With independent draws at a fixed nonconstant
+      bias p, the two kept pairs have equal probability and the output bits are independent and fair.
+      This independent model keeps 2p(1−p) of pairs on average. Step through pairs from the stream
+      above, then make the source streaky to see what a frequency check can miss.
     </p>
     <!-- role="list" is not decoration. An aria-label on a role-less <div> is
          PROHIBITED by ARIA and silently discarded, so the name "Von Neumann
@@ -41,20 +41,17 @@ export function initVNPanel(root: HTMLElement): void {
     <div class="stat-grid" id="vn-stats"></div>
     <div class="verdict-pair" role="status" aria-live="polite" id="vn-verdicts"></div>
     <div class="controls">
-      <button id="vn-break">Break it: make the source streaky (80% correlation)</button>
+      <button id="vn-break">Break it: make the source streaky (80% copy probability)</button>
       <button id="vn-fix" class="secondary">Restore independent source</button>
     </div>
     <details>
-      <summary>Why the bias check passes even on a broken stream</summary>
+      <summary>Why a frequency check can miss dependence</summary>
       <div>
         <p class="note">
-          For any stationary source, the pairs 01 and 10 occur equally often — so von Neumann’s
-          output passes a frequency test <em>no matter how correlated the input is</em>. The damage
-          goes where the bias meter cannot see: consecutive output bits stay mutually predictable,
-          because each surviving pair leaks into the next through the source’s memory. The verdict
-          box therefore measures the right thing — predictability — with a first-order predictor
-          running on the actual output. Fixing correlation honestly requires a seeded extractor
-          (next panel), not a cleverer pairing rule.
+          In a stationary binary source, 01 and 10 have equal probabilities in an adjacent pair.
+          A finite frequency check can still fail or have too little output to score, and successive
+          retained bits can be dependent. This lab’s first-order diagnostic fits a predictor to
+          the output sample. A quiet diagnostic alone cannot establish independence or security.
         </p>
       </div>
     </details>
@@ -139,46 +136,52 @@ export function initVNPanel(root: HTMLElement): void {
     const rate = raw.length > 0 ? vn.output.length / raw.length : 0
     const p = fractionOnes(raw)
     const acc = markovPredictorAccuracy(vn.output)
+    const stuck = cfg.stuck !== null
+    const enoughOutput = vn.output.length > 100
+    const expectedRate = stuck ? 0 : (1 - cfg.persistence) * cfg.pOne * (1 - cfg.pOne)
 
     $('#vn-out', root).textContent =
       vn.output.length > 0 ? bitsPreview(vn.output) : '(no pairs survived)'
     $('#vn-stats', root).innerHTML = `
       <div class="stat"><span class="label">Input bias P(1)</span><span class="value">${pct(p)}</span></div>
-      <div class="stat"><span class="label">Output bias P(1)</span><span class="value">${pct(outBias)}</span></div>
+      <div class="stat"><span class="label">Output bias P(1)</span><span class="value">${vn.output.length ? pct(outBias) : '—'}</span></div>
       <div class="stat"><span class="label">Throughput</span><span class="value">${pct(rate)}</span>
-        <span class="note">expected ≈ p(1−p) = ${pct(p * (1 - p))}</span></div>
+        <span class="note">${stuck ? 'model expected = 0.0% (stuck)' : `model expected (1−q)p(1−p) = ${pct(expectedRate)}`}</span></div>
       <div class="stat"><span class="label">Bits kept / discarded pairs</span>
         <span class="value">${vn.output.length.toLocaleString('en-US')} / ${vn.discarded.toLocaleString('en-US')}</span></div>
     `
 
-    const biasOK = vn.output.length > 100 && Math.abs(outBias - 0.5) < 0.03
-    const predictable = vn.output.length > 100 && acc > 0.55
-    const stuck = cfg.stuck !== null
+    const biasOK = enoughOutput && Math.abs(outBias - 0.5) < 0.03
+    const predictable = enoughOutput && acc > 0.55
     $('#vn-verdicts', root).innerHTML = `
       <div class="verdict-box ${stuck ? 'alarm' : biasOK ? 'ok' : 'warn'}">
-        <p class="vb-title">What the debiaser promises — bias check</p>
+        <p class="vb-title">Sample frequency check</p>
         <p class="vb-main">${
           stuck
             ? '✕ no output — equal pairs only'
-            : biasOK
-              ? `✓ PASS — ${pct(outBias)} ones`
-              : `⚠ ${pct(outBias)} ones (small sample)`
+            : !enoughOutput
+              ? '— not enough retained bits to score'
+              : biasOK
+                ? `✓ PASS — ${pct(outBias)} ones`
+                : `⚠ ${pct(outBias)} ones — outside this lab’s tolerance`
         }</p>
         <p class="vb-note">Frequency of ones in the debiased output.</p>
       </div>
-      <div class="verdict-box ${stuck ? 'alarm' : predictable ? 'alarm' : 'ok'}">
+      <div class="verdict-box ${stuck || predictable ? 'alarm' : enoughOutput ? 'ok' : 'neutral'}">
         <p class="vb-title">First-order diagnostic — dependence</p>
         <p class="vb-main">${
           stuck
             ? '✕ REJECT — source is dead'
-            : predictable
-              ? `✕ dependence detected — predictor guesses ${pct(acc)} of output bits`
-              : `✓ no first-order dependence detected in this sample (predictor at ${pct(acc)})`
+            : !enoughOutput
+              ? '— not enough retained bits to score'
+              : predictable
+                ? `✕ dependence detected — predictor guesses ${pct(acc)} of output bits`
+                : `✓ no first-order dependence detected in this sample (predictor at ${pct(acc)})`
         }</p>
         <p class="vb-note">${
           predictable
-            ? 'The bias check and this diagnostic disagree — that disagreement is the lesson: von Neumann fixes bias, not correlation.'
-            : 'One predictor finding nothing is not proof of unpredictability — it means this detector, on this sample, found nothing. Guarantees come from the model bound in panel 4.'
+            ? 'An approximately balanced sample can still be predictable. Pair filtering alone does not guarantee independent output.'
+            : 'A first-order predictor is only one diagnostic. Panel 4 uses the configured model to bound the extractor input.'
         }</p>
       </div>
     `

@@ -53,7 +53,7 @@ export function initSourcePanel(root: HTMLElement): void {
         <input type="range" id="src-bias" min="50" max="70" step="1" value="53" />
       </div>
       <div class="field">
-        <label for="src-corr">Correlation — P(repeat last click) = <output id="src-corr-out">0%</output></label>
+        <label for="src-corr">Persistence — chance to copy the previous bit = <output id="src-corr-out">0%</output></label>
         <input type="range" id="src-corr" min="0" max="90" step="5" value="0" />
       </div>
       <button id="src-generate">Emit ${STREAM_LEN.toLocaleString('en-US')} photons</button>
@@ -65,8 +65,9 @@ export function initSourcePanel(root: HTMLElement): void {
     <p class="model-note">
       <strong>This source is a model</strong> — those words exactly: the photons are simulated from
       the browser CSPRNG so the imperfections are controllable. The correlation control implements
-      a repeat-or-fresh Markov model (each bit repeats the last with the set probability, else
-      draws fresh) — a deliberately simple stand-in; real afterpulsing and dead-time physics
+      a repeat-or-fresh Markov model. With probability q, copy the previous bit; otherwise,
+      draw a fresh bit with the same configured bias. A fresh draw can also equal the previous
+      bit. Real afterpulsing and dead-time physics
       behave differently. Everything downstream of the raw stream — the entropy measurements, the
       debiaser, the extractor, the health tests — is real math running on these actual bits.
     </p>
@@ -103,7 +104,7 @@ export function initSourcePanel(root: HTMLElement): void {
     // Panel 3's "Break it: make the source streaky" / "Restore independent
     // source" buttons set cfg.persistence, so these controls have to be
     // rendered from the config too. Left tracking only their own events, the
-    // correlation slider read "P(repeat last click) = 0%" while the source ran
+    // persistence slider read 0% while the source ran
     // at 80% and every other panel reported the dependence.
     const biasPct = Math.round(cfg.pOne * 100)
     const corrPct = Math.round(cfg.persistence * 100)

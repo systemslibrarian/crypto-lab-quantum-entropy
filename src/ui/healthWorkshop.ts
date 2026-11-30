@@ -10,7 +10,7 @@ export function initHealthWorkshop(root: HTMLElement): void {
     <div class="workshop-controls">
       <label>Failure after ${PREFIX.toLocaleString()} healthy samples
         <select id="hw-failure"><option value="bias">Bias shifts from 53% to 65% ones</option>
-        <option value="sticky">85% chance of repeating the preceding bit</option>
+        <option value="sticky">Copy the preceding bit 85% of the time; otherwise draw fresh</option>
         <option value="stuck">Detector sticks at 1</option>
         <option value="alternating">Predictable 010101… (balanced, no long runs)</option></select></label>
       <label>APT window <select id="hw-window"><option>128</option><option>512</option><option selected>1024</option><option>2048</option></select></label>
