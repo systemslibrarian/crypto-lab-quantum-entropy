@@ -160,19 +160,18 @@
           <h1 class="cl-hero-title">Quantum Entropy</h1>
           <p class="cl-hero-sub">QRNG · min-entropy · randomness extraction</p>
           <p class="cl-hero-desc">
-            Runs a modeled beam-splitter source into real entropy measurements, real von Neumann
-            debiasing, and a real Toeplitz extractor, so you can watch “unpredictable by physics”
-            become “bounded close to uniform under an explicit source model.”
+            Use a modeled beam-splitter source to explore entropy measurements, von Neumann
+            debiasing and Toeplitz extraction. The model supplies the assumptions behind the
+            calculated bound on distance from uniform.
           </p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            “Quantum” on an RNG spec sheet does not make its output a key — raw quantum bits arrive
-            biased, correlated, and partly predictable by whoever built the device. Every key you
-            trust was distilled from messier randomness by exactly the accounting shown here, and if
-            the min-entropy arithmetic is wrong, the space an attacker must search collapses without
-            any output-facing test noticing.
+            Quantum measurements can supply randomness. A physical device can introduce bias,
+            dependence or information leakage. A key-generation security claim depends on the
+            source model, readout and what an adversary can observe. This simulation lets you vary
+            the first two imperfections and see how they affect the entropy budget.
           </p>
         </aside>
       </header>
@@ -240,11 +239,10 @@
             <em>weak</em>.
           </li>
           <li>
-            <strong>No real quantum hardware, and no device-independent build-out.</strong> The
-            source here is a labeled model. Device-independent randomness — certified by a Bell-test
-            violation (see <a href="https://systemslibrarian.github.io/crypto-lab-e91/">e91</a>’s
-            CHSH exhibit) — is the only construction that does not require trusting the
-            manufacturer. It exists, it is slow, and it is rare; we name it rather than build it.
+            <strong>This browser simulates the source.</strong> Device-independent protocols can
+            use a Bell-test violation to reduce the trust placed in the devices under a specific
+            protocol's assumptions. See <a href="https://systemslibrarian.github.io/crypto-lab-e91/">e91</a>’s
+            CHSH exhibit for the Bell-test idea.
           </li>
         </ul>
       </section>

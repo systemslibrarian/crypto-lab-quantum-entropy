@@ -7,15 +7,13 @@ export function initSourcePanel(root: HTMLElement): void {
     root,
     `
     <p class="kicker">1 · The source</p>
-    <h2 id="source-h">A beam-splitter QRNG — unpredictable by physics, imperfect by engineering</h2>
+    <h2 id="source-h">A modeled beam-splitter quantum random number generator</h2>
     <p class="lede">
-      Each photon meets a half-silvered mirror and lands on detector A (bit 0) or detector B
-      (bit 1). In the ideal physics, that outcome is undetermined before detection — no
-      measurement of the device beforehand predicts it. A real device is another matter: you are
-      trusting the manufacturer’s characterization of its imperfections, and those imperfections
-      are exactly what this lab is about. If detector B is slightly more efficient, the stream is
-      biased; if a click tends to repeat into the next time slot, it is correlated. Set the
-      imperfections, then emit photons.
+      In the ideal model, a photon reaches detector A (bit 0) or detector B (bit 1) with equal
+      probability. In a physical device, unequal detector efficiencies can bias the stream and
+      afterpulsing can correlate consecutive clicks. A security assessment also asks whether an
+      adversary has information about the source or its readout. Set the simulated imperfections
+      and generate a stream to see how bias and dependence affect the model.
     </p>
     <div class="chart-wrap" style="max-width: 30rem">
       <svg viewBox="0 0 420 175" role="img" id="src-diagram"
@@ -43,8 +41,8 @@ export function initSourcePanel(root: HTMLElement): void {
         <text x="255" y="20" id="src-diag-b" text-anchor="start">—</text>
       </svg>
       <p class="note" style="margin: 0.3rem 0 0">
-        In theory each photon takes either path with probability ½ — genuinely undecided until
-        detection. The percentages show where this device's clicks actually landed.
+        Each path has probability ½ in the ideal model. The percentages summarize the simulated
+        clicks under the selected settings.
       </p>
     </div>
     <div class="controls">
