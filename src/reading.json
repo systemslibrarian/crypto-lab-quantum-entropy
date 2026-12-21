@@ -1,0 +1,26 @@
+[
+  {
+    "doi": "10.1103/PhysRevX.6.011020",
+    "citation": "Zhu Cao, Hongyi Zhou, Xiao Yuan, Xiongfeng Ma. Source-Independent Quantum Random Number Generation. Physical Review X, 2016, article 011020.",
+    "catalogId": "CL1694",
+    "checkedUtc": "2026-12-21",
+    "label": "QRNG construction reference",
+    "note": "The published quantum-randomness paper already referenced by the lab."
+  },
+  {
+    "label": "Entropy-source guidance",
+    "citation": "Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018.",
+    "doi": "10.6028/NIST.SP.800-90B",
+    "catalogId": "CL11467",
+    "checkedUtc": "2026-12-21",
+    "note": "The NIST entropy-source specification used by the implementation discussion."
+  },
+  {
+    "label": "Random-bit generator constructions",
+    "citation": "Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025.",
+    "doi": "10.6028/NIST.SP.800-90C",
+    "catalogId": "CL28404",
+    "checkedUtc": "2026-12-21",
+    "note": "The NIST construction reference for combining entropy sources with random-bit generation."
+  }
+]

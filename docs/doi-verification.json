@@ -1,0 +1,88 @@
+{
+  "checkedUtc": "2026-12-21T13:09:54.507968+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1103/PhysRevX.6.011020",
+      "crossrefDoi": "10.1103/physrevx.6.011020",
+      "title": "Source-Independent Quantum Random Number Generation",
+      "crossrefTitle": [
+        "Source-Independent Quantum Random Number Generation"
+      ],
+      "authors": [
+        "Zhu Cao",
+        "Hongyi Zhou",
+        "Xiao Yuan",
+        "Xiongfeng Ma"
+      ],
+      "year": 2016,
+      "publisher": "American Physical Society (APS)",
+      "venue": "Physical Review X",
+      "crossrefPages": null,
+      "officialSource": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.6.011020",
+      "crossrefSource": "https://api.crossref.org/works/10.1103/PhysRevX.6.011020",
+      "catalogId": "CL1694",
+      "catalogRowAtCheck": 1881,
+      "articleNumber": "011020",
+      "volume": 6,
+      "catalogYearAtCheck": 2015,
+      "catalogSourceAtCheck": "https://arxiv.org/abs/1508.04880",
+      "editionNote": "Cites the 2016 journal publication, distinct from the catalog’s 2015 preprint.",
+      "citation": "Zhu Cao, Hongyi Zhou, Xiao Yuan, Xiongfeng Ma. Source-Independent Quantum Random Number Generation. Physical Review X, 2016, article 011020."
+    },
+    {
+      "catalogId": "CL11467",
+      "catalogRowAtCheck": 35033,
+      "doi": "10.6028/NIST.SP.800-90B",
+      "crossrefDoi": "10.6028/nist.sp.800-90b",
+      "title": "Recommendation for the Entropy Sources Used for Random Bit Generation",
+      "authors": [
+        "Meltem Sönmez Turan",
+        "Elaine Barker",
+        "John Kelsey",
+        "Kerry McKay",
+        "Mary Baish",
+        "Michael Boyle"
+      ],
+      "year": 2018,
+      "publisher": "National Institute of Standards and Technology",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/90/b/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-90B",
+      "crossrefAuthors": [
+        "Meltem Sönmez Turan",
+        "Elaine Barker",
+        "John Kelsey",
+        "Kerry A McKay",
+        "Mary L Baish",
+        "Mike Boyle"
+      ],
+      "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft."
+    },
+    {
+      "catalogId": "CL28404",
+      "catalogRowAtCheck": 54305,
+      "doi": "10.6028/NIST.SP.800-90C",
+      "crossrefDoi": "10.6028/nist.sp.800-90c",
+      "title": "Recommendation for Random Bit Generator (RBG) Constructions",
+      "authors": [
+        "Elaine Barker",
+        "John Kelsey",
+        "Kerry McKay",
+        "Allen Roginsky",
+        "Meltem Sönmez Turan"
+      ],
+      "year": 2025,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/90/c/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-90C",
+      "crossrefAuthors": [
+        "Elaine Barker",
+        "John Kelsey",
+        "Kerry McKay",
+        "Allen Roginsky",
+        "Meltem Sönmez Turan"
+      ],
+      "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft."
+    }
+  ]
+}

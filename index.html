@@ -249,7 +249,21 @@
     <section class="research-context" id="rbg-constructions" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7"><h2>Connect source evidence to RBG construction</h2><p><a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/#construction-context">DRBG Arena’s 90C class chooser</a> distinguishes RBG1 external one-time initialization, RBG2 entropy-backed DRBGs, RBG3 full-entropy constructions and same-platform RBGC trees. These names describe system requirements, not certification of this browser model. Preserve source-health and entropy-accounting evidence; conditioning or deterministic expansion cannot create entropy. See <a style="color:inherit;text-decoration:underline" href="https://csrc.nist.gov/pubs/sp/800/90/c/final" target="_blank" rel="noopener noreferrer">SP 800-90C final (25 September 2025)</a>. Reviewed 12 October 2026.</p></section>
 </main>
 
-    <footer class="scripture-footer">
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
+    <ul role="list">
+      <li role="listitem"><strong>QRNG construction reference.</strong> Zhu Cao, Hongyi Zhou, Xiao Yuan, Xiongfeng Ma. Source-Independent Quantum Random Number Generation. Physical Review X, 2016, article 011020. <a href="https://doi.org/10.1103/PhysRevX.6.011020" target="_blank" rel="noopener noreferrer">doi:10.1103/PhysRevX.6.011020</a>. The published quantum-randomness paper already referenced by the lab.</li>
+      <li role="listitem"><strong>Entropy-source guidance.</strong> Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. <a href="https://doi.org/10.6028/NIST.SP.800-90B" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90B</a>. The NIST entropy-source specification used by the implementation discussion.</li>
+      <li role="listitem"><strong>Random-bit generator constructions.</strong> Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. <a href="https://doi.org/10.6028/NIST.SP.800-90C" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-90C</a>. The NIST construction reference for combining entropy sources with random-bit generation.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+<footer class="scripture-footer">
       <p>
         Related demos:
         <a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">crypto-lab-drbg-arena</a> ·

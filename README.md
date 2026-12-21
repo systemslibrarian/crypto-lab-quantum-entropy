@@ -106,3 +106,15 @@ The “source has failed” workshop compares bias, repeat dependence, a stuck d
 These are conditional sufficient application-failure bounds for an illustrative model, not entropy estimates, HKDF guarantees, generated keys, or device security certificates. The direct forward argument does not require a converse. The separate unrestricted deterministic converse in Lemma 3.6 is false as written: an exact counterexample exposes a whole-outcome acceptance-budget issue. The [resolution and proofs](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/kdf-converse-resolution-2026-11-04.md) give the corrected floor-adjusted statement, recover the original ratio for integer-aligned budgets, and distinguish the stronger randomized-test premise. The calculator explains this beside the result; its supported formulas are unchanged.
 
 Unit tests independently check the underlying tail inequalities with exact integer arithmetic at every supported exponent; browser tests exercise both examples, refusal states, the corrected-converse explanation, direct links and accessibility in the supported dark theme. The proof correction is a project derivation, not an author-issued erratum or a certification of every result in the paper.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **QRNG construction reference.** Zhu Cao, Hongyi Zhou, Xiao Yuan, Xiongfeng Ma. Source-Independent Quantum Random Number Generation. Physical Review X, 2016, article 011020. [doi:10.1103/PhysRevX.6.011020](https://doi.org/10.1103/PhysRevX.6.011020). The published quantum-randomness paper already referenced by the lab.
+- **Entropy-source guidance.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B). The NIST entropy-source specification used by the implementation discussion.
+- **Random-bit generator constructions.** Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. [doi:10.6028/NIST.SP.800-90C](https://doi.org/10.6028/NIST.SP.800-90C). The NIST construction reference for combining entropy sources with random-bit generation.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
