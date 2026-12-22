@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:09:54.507968+00:00",
+  "checkedUtc": "2026-12-22T01:35:57.595761+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -59,8 +59,8 @@
       "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft."
     },
     {
-      "catalogId": "CL28404",
-      "catalogRowAtCheck": 54305,
+      "catalogId": "CL11480",
+      "catalogRowAtCheck": 35046,
       "doi": "10.6028/NIST.SP.800-90C",
       "crossrefDoi": "10.6028/nist.sp.800-90c",
       "title": "Recommendation for Random Bit Generator (RBG) Constructions",
@@ -82,7 +82,67 @@
         "Allen Roginsky",
         "Meltem Sönmez Turan"
       ],
-      "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft."
+      "editionNote": "Visible author names follow the official NIST landing page; Crossref author spellings and name variants are retained separately. The final publication is cited, not a draft.",
+      "previousCatalogId": "CL28404",
+      "catalogIdentityStatus": "Canonical work identity CL11480 replaces retired duplicate CL28404. The canonical catalog DOI field names the fourth public draft (10.6028/nist.sp.800-90c.4pd); this reading cites the separately verified final September 2025 edition at its final DOI. Catalog DOI/edition discrepancy remains unresolved; no byte equivalence inferred."
+    },
+    {
+      "doi": "10.1016/0022-0000(79)90044-8",
+      "crossrefDoi": "10.1016/0022-0000(79)90044-8",
+      "title": "Universal classes of hash functions",
+      "authors": [
+        "J.Lawrence Carter",
+        "Mark N. Wegman"
+      ],
+      "editors": [],
+      "year": 1979,
+      "publisher": "Elsevier BV",
+      "citation": "J.Lawrence Carter, Mark N. Wegman. Universal classes of hash functions. Journal of Computer and System Sciences 18(2), pp. 143–154, 1979.",
+      "officialSource": "https://www.sciencedirect.com/science/article/pii/0022000079900448",
+      "crossrefSource": "https://api.crossref.org/works/10.1016/0022-0000(79)90044-8",
+      "catalogId": "TP073",
+      "checkedUtc": "2026-12-22T01:35:57.595737+00:00",
+      "catalogRowAtCheck": 825,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:35:57.595754+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1103/PhysRevX.6.011020",
+        "catalogId": "CL1694",
+        "catalogRowAtCheck": 1881,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Current catalog records the titled work as arXiv:1508.04880 at DOI 10.48550/arXiv.1508.04880. This reading cites its separately verified 2016 Physical Review X published edition, DOI 10.1103/PhysRevX.6.011020; preprint and publisher byte equivalence is not asserted.",
+        "selectionReason": "The published quantum-randomness paper already referenced by the lab."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-90B",
+        "catalogId": "CL11467",
+        "catalogRowAtCheck": 35033,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The NIST entropy-source specification used by the implementation discussion."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-90C",
+        "catalogId": "CL11480",
+        "catalogRowAtCheck": 35046,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Canonical work identity CL11480 replaces retired duplicate CL28404. The canonical catalog DOI field names the fourth public draft (10.6028/nist.sp.800-90c.4pd); this reading cites the separately verified final September 2025 edition at its final DOI. Catalog DOI/edition discrepancy remains unresolved; no byte equivalence inferred.",
+        "selectionReason": "The NIST construction reference for combining entropy sources with random-bit generation."
+      },
+      {
+        "doi": "10.1016/0022-0000(79)90044-8",
+        "catalogId": "TP073",
+        "catalogRowAtCheck": 825,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The foundational universal-hash-family paper supplies background for the 2-universal hashing abstraction used by the Toeplitz extractor. It is not the source of the lab’s full leftover-hash-lemma bound or a certification of its modeled photon source."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four Master Catalog work selection for construction and secure implementation: original universal-hashing foundation, normative component functions and deployment profiles. Edition matches disclosed, old references retained, scientific acceptance unchanged."
 }
