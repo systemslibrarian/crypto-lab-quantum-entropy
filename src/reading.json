@@ -8,6 +8,14 @@
     "note": "The published quantum-randomness paper already referenced by the lab."
   },
   {
+    "label": "Bias found in commercial quantum generators",
+    "citation": "Darren Hurley-Smith, Julio Hernandez-Castro. Quantum Leap and Crash: Searching and Finding Bias in Quantum Random Number Generators. ACM Transactions on Privacy and Security 23(3), pp. 1–25, 2020.",
+    "doi": "10.1145/3398726",
+    "catalogId": "CL30813",
+    "checkedUtc": "2026-12-23",
+    "note": "Tests commercial quantum random number generators and two online quantum services with five statistical batteries, finds issues in their output with the newer tests, questions certification that relies largely on the SP 800-22 and Diehard suites, and calls for mandatory post-processing: the real-device side of the biased source that the source, entropy and debiasing exhibits model."
+  },
+  {
     "label": "Entropy-source guidance",
     "citation": "Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018.",
     "doi": "10.6028/NIST.SP.800-90B",
@@ -30,5 +38,29 @@
     "catalogId": "TP073",
     "checkedUtc": "2026-12-22",
     "note": "The foundational universal-hash-family paper supplies background for the 2-universal hashing abstraction used by the Toeplitz extractor. It is not the source of the lab’s full leftover-hash-lemma bound or a certification of its modeled photon source."
+  },
+  {
+    "label": "Leftover hashing against quantum side information",
+    "citation": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. Leftover Hashing Against Quantum Side Information. IEEE Transactions on Information Theory 57(8), pp. 5524–5535, 2011.",
+    "doi": "10.1109/TIT.2011.2158473",
+    "catalogId": "TP065",
+    "checkedUtc": "2026-12-23",
+    "note": "States the Leftover Hash Lemma behind the Toeplitz exhibit’s output budget and proves a version that still holds, for almost two-universal hash families, when the adversary’s side information is the state of a quantum system rather than classical data."
+  },
+  {
+    "label": "Physical attack hidden by Toeplitz extraction",
+    "citation": "Yi-Fan Chen, Dong Wang, Yi-Bo Zhao, Liang Cheng, Yi Zhang, Yang Zhang. Statistical Invisibility of a Physical Attack on QRNGs After Randomness Extraction. arXiv:2508.21498, 2025 (preprint).",
+    "doi": "10.48550/arxiv.2508.21498",
+    "catalogId": "CL2740",
+    "checkedUtc": "2026-12-23",
+    "note": "Compromises a quantum generator with a power-supply ripple attack whose raw output fails the NIST tests, then shows that a standard Toeplitz extraction turns it into output that passes them: the reason this lab charges extraction to the model’s min-entropy bound and never to tests run on the output."
+  },
+  {
+    "label": "Key derivation without entropy waste",
+    "citation": "Yevgeniy Dodis, Krzysztof Pietrzak, Daniel Wichs. Key Derivation without Entropy Waste. Advances in Cryptology — EUROCRYPT 2014, pp. 93–110, 2014.",
+    "doi": "10.1007/978-3-642-55220-5_6",
+    "catalogId": "CL965",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains why a seeded extractor serves every application only when the source’s min-entropy exceeds the key length by about 2·log(1/δ) bits, and when restricting the source or the application wastes less; the restricted KDF bounds calculator works through two of its examples."
   }
 ]

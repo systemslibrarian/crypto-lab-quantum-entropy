@@ -104,6 +104,79 @@
       "checkedUtc": "2026-12-22T01:35:57.595737+00:00",
       "catalogRowAtCheck": 825,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1145/3398726",
+      "title": "Quantum Leap and Crash: Searching and Finding Bias in Quantum Random Number Generators",
+      "authors": [
+        "Darren Hurley-Smith",
+        "Julio Hernandez-Castro"
+      ],
+      "year": 2020,
+      "venue": "ACM Transactions on Privacy and Security",
+      "volume": 23,
+      "issue": 3,
+      "pages": "1–25",
+      "publisher": "Association for Computing Machinery",
+      "catalogId": "CL30813",
+      "citation": "Darren Hurley-Smith, Julio Hernandez-Castro. Quantum Leap and Crash: Searching and Finding Bias in Quantum Random Number Generators. ACM Transactions on Privacy and Security 23(3), pp. 1–25, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3398726"
+    },
+    {
+      "doi": "10.1109/TIT.2011.2158473",
+      "title": "Leftover Hashing Against Quantum Side Information",
+      "authors": [
+        "Marco Tomamichel",
+        "Christian Schaffner",
+        "Adam Smith",
+        "Renato Renner"
+      ],
+      "year": 2011,
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": 57,
+      "issue": 8,
+      "pages": "5524–5535",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "catalogId": "TP065",
+      "citation": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. Leftover Hashing Against Quantum Side Information. IEEE Transactions on Information Theory 57(8), pp. 5524–5535, 2011.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.2011.2158473"
+    },
+    {
+      "doi": "10.48550/arxiv.2508.21498",
+      "title": "Statistical Invisibility of a Physical Attack on QRNGs After Randomness Extraction",
+      "authors": [
+        "Yi-Fan Chen",
+        "Dong Wang",
+        "Yi-Bo Zhao",
+        "Liang Cheng",
+        "Yi Zhang",
+        "Yang Zhang"
+      ],
+      "year": 2025,
+      "venue": "arXiv (preprint)",
+      "catalogId": "CL2740",
+      "citation": "Yi-Fan Chen, Dong Wang, Yi-Bo Zhao, Liang Cheng, Yi Zhang, Yang Zhang. Statistical Invisibility of a Physical Attack on QRNGs After Randomness Extraction. arXiv:2508.21498, 2025 (preprint).",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2508.21498"
+    },
+    {
+      "doi": "10.1007/978-3-642-55220-5_6",
+      "title": "Key Derivation without Entropy Waste",
+      "authors": [
+        "Yevgeniy Dodis",
+        "Krzysztof Pietrzak",
+        "Daniel Wichs"
+      ],
+      "year": 2014,
+      "venue": "Advances in Cryptology — EUROCRYPT 2014",
+      "pages": "93–110",
+      "publisher": "Springer",
+      "catalogId": "CL965",
+      "citation": "Yevgeniy Dodis, Krzysztof Pietrzak, Daniel Wichs. Key Derivation without Entropy Waste. Advances in Cryptology — EUROCRYPT 2014, pp. 93–110, 2014.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-55220-5_6"
     }
   ],
   "catalogSelection": {
@@ -141,6 +214,30 @@
         "catalogReviewStatusAtCheck": "Read",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "The foundational universal-hash-family paper supplies background for the 2-universal hashing abstraction used by the Toeplitz extractor. It is not the source of the lab’s full leftover-hash-lemma bound or a certification of its modeled photon source."
+      },
+      {
+        "doi": "10.1145/3398726",
+        "catalogId": "CL30813",
+        "identityStatus": "OpenAlex title, DOI, year 2020 and first author Darren Hurley-Smith match the Master Catalog row. The note keeps to the OpenAlex abstract.",
+        "selectionReason": "Statistical analysis that finds bias in commercial quantum random number generators: the real-device counterpart of the modeled biased source."
+      },
+      {
+        "doi": "10.1109/TIT.2011.2158473",
+        "catalogId": "TP065",
+        "identityStatus": "The Master Catalog row records this work as arXiv:1002.2436 (DOI 10.48550/arxiv.1002.2436). This reading cites the published IEEE Transactions on Information Theory edition; OpenAlex title, year 2011 and first author Marco Tomamichel match the catalog row. Preprint and publisher byte equivalence is not asserted. The note keeps to the OpenAlex abstract.",
+        "selectionReason": "The Leftover Hash Lemma behind the Toeplitz output budget, extended to quantum side information."
+      },
+      {
+        "doi": "10.48550/arxiv.2508.21498",
+        "catalogId": "CL2740",
+        "identityStatus": "OpenAlex resolves the catalog DOI to the same work (also posted at Research Square, DOI 10.21203/rs.3.rs-7495469/v1); title, year 2025 and first author Yi-Fan Chen match the catalog row. OpenAlex lists no peer-reviewed edition, so the preprint DOI is cited. The note keeps to the OpenAlex abstract.",
+        "selectionReason": "Attack paper: Toeplitz extraction hides a physical attack on a quantum generator from output statistical tests."
+      },
+      {
+        "doi": "10.1007/978-3-642-55220-5_6",
+        "catalogId": "CL965",
+        "identityStatus": "OpenAlex title, DOI and first author Yevgeniy Dodis match the Master Catalog row (catalog year 2013 is the ePrint 2013/708 year; OpenAlex gives the 2014 proceedings). OpenAlex has no abstract for the DOI record; the note keeps to the abstract of its OpenAlex ePrint record of the same paper and to the lab’s own README.",
+        "selectionReason": "The source of the restricted KDF bounds calculator and of the 2·log(1/δ) entropy loss of seeded extraction."
       }
     ]
   },

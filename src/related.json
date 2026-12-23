@@ -1,0 +1,22 @@
+[
+  {
+    "id": "drbg-arena",
+    "title": "DRBG Arena"
+  },
+  {
+    "id": "entropy-collapse",
+    "title": "Entropy Collapse"
+  },
+  {
+    "id": "corrupted-oracle",
+    "title": "Corrupted Oracle"
+  },
+  {
+    "id": "bb84",
+    "title": "BB84"
+  },
+  {
+    "id": "e91",
+    "title": "E91"
+  }
+]

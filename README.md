@@ -65,13 +65,6 @@ npm run build      # typecheck + production build
 npm run test:a11y  # axe WCAG 2.1 A/AA gate (both themes) + health-gate + responsive checks, port 4337
 ```
 
-## Related Demos
-
-- [crypto-lab-drbg-arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) — what happens *after* the seed (and the SP 800-22 suite).
-- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) — a *shared* seed; this lab is a *weak* one.
-- [crypto-lab-corrupted-oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — what happens when the DRBG itself is rigged.
-- [crypto-lab-bb84](https://systemslibrarian.github.io/crypto-lab-bb84/) / [crypto-lab-e91](https://systemslibrarian.github.io/crypto-lab-e91/) — quantum measurement for key *agreement*; e91's CHSH exhibit underlies device-independent randomness.
-
 ## Build & Verify
 
 - **Unit tests** (Vitest, colocated `src/**/*.test.ts`); the current CI run records the test count and outcome.
@@ -111,11 +104,29 @@ Unit tests independently check the underlying tail inequalities with exact integ
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **QRNG construction reference.** Zhu Cao, Hongyi Zhou, Xiao Yuan, Xiongfeng Ma. Source-Independent Quantum Random Number Generation. Physical Review X, 2016, article 011020. [doi:10.1103/PhysRevX.6.011020](https://doi.org/10.1103/PhysRevX.6.011020). The published quantum-randomness paper already referenced by the lab.
+- **Bias found in commercial quantum generators.** Darren Hurley-Smith, Julio Hernandez-Castro. Quantum Leap and Crash: Searching and Finding Bias in Quantum Random Number Generators. ACM Transactions on Privacy and Security 23(3), pp. 1–25, 2020. [doi:10.1145/3398726](https://doi.org/10.1145/3398726). Tests commercial quantum random number generators and two online quantum services with five statistical batteries, finds issues in their output with the newer tests, questions certification that relies largely on the SP 800-22 and Diehard suites, and calls for mandatory post-processing: the real-device side of the biased source that the source, entropy and debiasing exhibits model.
 - **Entropy-source guidance.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. NIST SP 800-90B, NIST, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B). The NIST entropy-source specification used by the implementation discussion.
 - **Random-bit generator constructions.** Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan. Recommendation for Random Bit Generator (RBG) Constructions. NIST SP 800-90C, NIST, 2025. [doi:10.6028/NIST.SP.800-90C](https://doi.org/10.6028/NIST.SP.800-90C). The NIST construction reference for combining entropy sources with random-bit generation.
 - **Universal-hashing foundation.** J.Lawrence Carter, Mark N. Wegman. Universal classes of hash functions. Journal of Computer and System Sciences 18(2), pp. 143–154, 1979. [doi:10.1016/0022-0000(79)90044-8](https://doi.org/10.1016/0022-0000(79)90044-8). The foundational universal-hash-family paper supplies background for the 2-universal hashing abstraction used by the Toeplitz extractor. It is not the source of the lab’s full leftover-hash-lemma bound or a certification of its modeled photon source.
+- **Leftover hashing against quantum side information.** Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. Leftover Hashing Against Quantum Side Information. IEEE Transactions on Information Theory 57(8), pp. 5524–5535, 2011. [doi:10.1109/TIT.2011.2158473](https://doi.org/10.1109/TIT.2011.2158473). States the Leftover Hash Lemma behind the Toeplitz exhibit’s output budget and proves a version that still holds, for almost two-universal hash families, when the adversary’s side information is the state of a quantum system rather than classical data.
+- **Physical attack hidden by Toeplitz extraction.** Yi-Fan Chen, Dong Wang, Yi-Bo Zhao, Liang Cheng, Yi Zhang, Yang Zhang. Statistical Invisibility of a Physical Attack on QRNGs After Randomness Extraction. arXiv:2508.21498, 2025 (preprint). [doi:10.48550/arxiv.2508.21498](https://doi.org/10.48550/arxiv.2508.21498). Compromises a quantum generator with a power-supply ripple attack whose raw output fails the NIST tests, then shows that a standard Toeplitz extraction turns it into output that passes them: the reason this lab charges extraction to the model’s min-entropy bound and never to tests run on the output.
+- **Key derivation without entropy waste.** Yevgeniy Dodis, Krzysztof Pietrzak, Daniel Wichs. Key Derivation without Entropy Waste. Advances in Cryptology — EUROCRYPT 2014, pp. 93–110, 2014. [doi:10.1007/978-3-642-55220-5_6](https://doi.org/10.1007/978-3-642-55220-5_6). Explains why a seeded extractor serves every application only when the source’s min-entropy exceeds the key length by about 2·log(1/δ) bits, and when restricting the source or the application wastes less; the restricted KDF bounds calculator works through two of its examples.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
+- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
+- [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/)
+- [E91](https://systemslibrarian.github.io/crypto-lab-e91/)
+
+<!-- END GENERATED RELATED DEMOS -->
