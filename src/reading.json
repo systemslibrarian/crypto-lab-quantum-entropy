@@ -53,7 +53,7 @@
     "doi": "10.48550/arxiv.2508.21498",
     "catalogId": "CL2740",
     "checkedUtc": "2026-12-23",
-    "note": "Compromises a quantum generator with a power-supply ripple attack whose raw output fails the NIST tests, then shows that a standard Toeplitz extraction turns it into output that passes them: the reason this lab charges extraction to the model’s min-entropy bound and never to tests run on the output."
+    "note": "Compromises a quantum generator with a power-supply ripple attack whose raw output fails the NIST tests, then shows that a standard Toeplitz extraction turns it into output that passes them: a published case of the rule this lab follows, which charges extraction to the model’s min-entropy bound and never to tests run on the output."
   },
   {
     "label": "Key derivation without entropy waste",
@@ -61,6 +61,6 @@
     "doi": "10.1007/978-3-642-55220-5_6",
     "catalogId": "CL965",
     "checkedUtc": "2026-12-23",
-    "note": "Explains why a seeded extractor serves every application only when the source’s min-entropy exceeds the key length by about 2·log(1/δ) bits, and when restricting the source or the application wastes less; the restricted KDF bounds calculator works through two of its examples."
+    "note": "Starts from the roughly 2·log(1/δ) bits of min-entropy beyond the key length that a seeded extractor needs to serve every application, a loss known to be tight in general, and studies when restricting the source or the application wastes less; the restricted KDF bounds calculator works through two of its examples."
   }
 ]

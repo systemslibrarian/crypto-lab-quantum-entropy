@@ -8,6 +8,7 @@ import { regenerate } from './ui/state.ts'
 import { initToeplitzPanel } from './ui/toeplitzPanel.ts'
 import { initVNPanel } from './ui/vnPanel.ts'
 import { initKdfPanel } from './ui/kdfPanel.ts'
+import { mountExhibitStrip } from './ui/exhibitStrip.ts'
 
 initSourcePanel($('#panel-source'))
 initEntropyPanel($('#panel-entropy'))
@@ -19,3 +20,6 @@ initKdfPanel($('#kdf-calculator'))
 
 // Initial stream so every panel shows the default 53/47 device on load.
 regenerate()
+
+// Mark the strip link of the exhibit being read, once the panels have content.
+mountExhibitStrip()
