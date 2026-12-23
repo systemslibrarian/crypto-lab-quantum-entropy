@@ -154,6 +154,7 @@
     else dedupeBanner();
   })();
 </script>
+    <div class="page-column">
     <main id="app">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -189,6 +190,19 @@
           bounded close to uniform. The output is not key material — this is a teaching demo.
         </p>
       </section>
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#panel-source"><span class="exhibit-strip-num" aria-hidden="true">01</span> The source</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-entropy"><span class="exhibit-strip-num" aria-hidden="true">02</span> Shannon vs min-entropy</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-vn"><span class="exhibit-strip-num" aria-hidden="true">03</span> Von Neumann debiasing</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-toeplitz"><span class="exhibit-strip-num" aria-hidden="true">04</span> Toeplitz extraction</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-health"><span class="exhibit-strip-num" aria-hidden="true">05</span> Continuous health tests</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-health-workshop"><span class="exhibit-strip-num" aria-hidden="true">06</span> Health-test workshop</a></li>
+          <li><a class="exhibit-strip-item" href="#kdf-calculator"><span class="exhibit-strip-num" aria-hidden="true">07</span> Restricted KDF bounds calculator</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-arch"><span class="exhibit-strip-num" aria-hidden="true">08</span> The architecture</a></li>
+        </ol>
+      </nav>
 
       <section class="panel" id="panel-source" aria-labelledby="source-h"></section>
       <section class="panel" id="panel-entropy" aria-labelledby="entropy-h"></section>
@@ -284,19 +298,9 @@
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
-      <p>
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">crypto-lab-drbg-arena</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/">crypto-lab-entropy-collapse</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">crypto-lab-corrupted-oracle</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-bb84/">crypto-lab-bb84</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-e91/">crypto-lab-e91</a>
-      </p>
-      <p>
-        So whether you eat or drink or whatever you do, do it all for the glory of God. — 1
-        Corinthians 10:31
-      </p>
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
