@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:34:05.464Z",
+  "recordedAt": "2026-12-28T16:26:14.466Z",
   "testFile": "src/challenge",
   "sourceSha256": "f91b97bb7281a955cc9555290e13d2449872e277e5b485ce62235a097bec2e6f",
-  "baselineArtifactSha256": "98eb85f06461e70652979081306dc98fddc3687f5f1e51832623a6fe27f4d226",
-  "restoredArtifactSha256": "98eb85f06461e70652979081306dc98fddc3687f5f1e51832623a6fe27f4d226",
+  "baselineArtifactSha256": "257d79371510eeea58639d13b779100f56fb571167a333d5dea173b166cd6080",
+  "restoredArtifactSha256": "257d79371510eeea58639d13b779100f56fb571167a333d5dea173b166cd6080",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "15933198002a0860ff2250c7a82a9a095de460cc92ded8121ab8f28e2186111b",
+      "artifactSha256": "7d0f595ad2deb0f485710633a2ecff1f62a7a080849c66bb78e24372cf8e6641",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/when-does-it-alarm.ts",
-      "artifactSha256": "401c2ab30edc43399d6f8ebec28b98fb2173d40626e5ea9026d77a03f02c1e80",
+      "artifactSha256": "64bf1f3782b593a9319cfd1ff1aecd4a85b276fcc33062945bdbdf4c45ddfd0f",
       "failedTest": "is won in fresh games by the right formulas, and never when the APT counts every sample"
     },
     {
       "name": "the paper rule counts every sample",
       "file": "src/challenge/when-does-it-alarm.ts",
-      "artifactSha256": "1e2d98d88e3d3746f4166e47e5697f94577e38aeaf7aafa8b45ee1a918bfa9de",
+      "artifactSha256": "23e9ec7236c28f79f6adb62696d2c6d3200ee2514be589dc7d89493af6ba4106",
       "failedTest": "reproduces every case that was worked out by hand, with the real health tests"
     },
     {
       "name": "a device without an alarm counts as a late one",
       "file": "src/challenge/when-does-it-alarm.ts",
-      "artifactSha256": "d10e18fe0dcfea99543897992950bc7155716fb15f60a54fb1fed7978d652b22",
+      "artifactSha256": "a8265f64d4ec1eb8fbb87ce8de914245dc1514b03b3102d94931975deade4935",
       "failedTest": "reproduces every case that was worked out by hand, with the real health tests"
     },
     {
       "name": "the two tests are mixed up",
       "file": "src/challenge/when-does-it-alarm.ts",
-      "artifactSha256": "0176a2b37f00a779b40bcf615cf0e1d0bf82337b82e2652f5825631d394f7161",
+      "artifactSha256": "c3e3d1ae220885f66c90d28ee18bf9ceb43d7ec171e3dec1d4f9ec10e87d0454",
       "failedTest": "reproduces every case that was worked out by hand, with the real health tests"
     }
   ],

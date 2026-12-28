@@ -30,7 +30,7 @@ export function initHealthPanel(root: HTMLElement): void {
         <p class="note">
           The cutoffs are functions of the <em>claimed</em> per-sample min-entropy H, fixed when the
           device is commissioned: RCT fires at a run of C = 1 + ⌈20/H⌉ identical samples, and APT
-          fires when the first sample of a ${APT_WINDOW}-sample window recurs
+          fires when the first sample of a ${APT_WINDOW}-sample window occurs
           1 + critbinom(${APT_WINDOW}, 2⁻ᴴ, 1−2⁻²⁰) times, so an ideal source AT the claim
           uses a nominal tail target of 2⁻²⁰. The actual false-alarm probability depends on the distribution and test evaluation; the workshop below computes it for an IID binary model. Claiming more entropy than the device has
           makes alarms common — which is a feature: the original version of this lab claimed
