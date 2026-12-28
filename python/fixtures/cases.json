@@ -1,0 +1,16 @@
+{
+ "about": "Cases whose answers were worked out by hand. The delay is the one from the formula, and the measured delay of the middle device must lie within a factor of 1.25 of it. 0 means that fewer than half of the devices raise an alarm within 2048 samples. The page and the kit both have to reproduce them by running the tests.",
+ "cases": [
+  {"case": {"test": "RCT", "cutoff": 23, "window": null, "failure": "stuck", "chance": null}, "delay": 23, "why": "Every sample continues the run, so sample 23 raises the alarm. 23 is the cutoff of the page's default device."},
+  {"case": {"test": "APT", "cutoff": 600, "window": 1024, "failure": "stuck", "chance": null}, "delay": 600, "why": "Every sample equals the first one of the window, so the count is 600 after 600 samples."},
+  {"case": {"test": "RCT", "cutoff": 16, "window": null, "failure": "alternating", "chance": null}, "delay": 0, "why": "In 010101 no run is longer than 1."},
+  {"case": {"test": "APT", "cutoff": 300, "window": 512, "failure": "alternating", "chance": null}, "delay": 0, "why": "In 010101 the first sample comes back in 256 of the 512 places, and 256 is less than 300."},
+  {"case": {"test": "RCT", "cutoff": 31, "window": null, "failure": "sticky", "chance": 0.8}, "delay": 163, "why": "A sample repeats the one before with chance 0.8 + 0.2 / 2 = 0.9. A run of 31 starts at a given sample with chance 0.1 x 0.9^30 = 0.00424, and 0.693 / 0.00424 = 163."},
+  {"case": {"test": "RCT", "cutoff": 21, "window": null, "failure": "sticky", "chance": 0.7}, "delay": 119, "why": "The chance of a repeat is 0.7 + 0.3 / 2 = 0.85. 0.15 x 0.85^20 = 0.00581, and 0.693 / 0.00581 = 119."},
+  {"case": {"test": "RCT", "cutoff": 41, "window": null, "failure": "sticky", "chance": 0.5}, "delay": 0, "why": "The chance of a repeat is 0.75. 0.25 x 0.75^40 = 0.0000025, so half of the devices would need about 276000 samples, far more than 2048."},
+  {"case": {"test": "APT", "cutoff": 600, "window": 1024, "failure": "sticky", "chance": 0.5}, "delay": 0, "why": "Copying does not change the balance of zeros and ones. About 512 of 1024 samples equal the first one, and 600 are needed."},
+  {"case": {"test": "APT", "cutoff": 640, "window": 1024, "failure": "bias", "chance": 0.72}, "delay": 889, "why": "640 / 0.72 = 889 samples, and that fits into the window of 1024."},
+  {"case": {"test": "APT", "cutoff": 455, "window": 512, "failure": "bias", "chance": 0.7}, "delay": 0, "why": "455 / 0.7 = 650 samples, and the window ends after 512. It holds only about 358 ones."},
+  {"case": {"test": "RCT", "cutoff": 30, "window": null, "failure": "bias", "chance": 0.65}, "delay": 0, "why": "A run of 30 ones starts at a given sample with chance 0.35 x 0.65^30 = 0.00000085. In 2048 samples this happens on fewer than 1 device in 500."}
+ ]
+}

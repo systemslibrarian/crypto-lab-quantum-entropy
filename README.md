@@ -22,12 +22,36 @@ Quantum measurements can supply randomness under a specified device and adversar
 4. **Toeplitz extraction** — a real m×256 Toeplitz matrix from a fresh, uniform seed independent of the raw input, and a real GF(2) matrix–vector multiply. The Leftover Hash Lemma supplies an upper bound ½·√(2^(m−k)) on the distance from uniform output with the public seed. Requiring that bound to be at most a target ε gives m ≤ k + 2 − 2·log₂(1/ε). The budget k is model block min-entropy. Changing m or the input clears the old output and its worked example. The accept/warn lines (2⁻³²/2⁻¹⁰) are this lab's teaching policy.
 5. **Continuous health tests (SP 800-90B §4.4 RCT + APT)** — cutoffs derive from a *commissioned* per-sample entropy claim (0.915 bit/sample for the default 53/47 device — claiming H = 1 for it would false-alarm the APT roughly a thousand times too often, a mistake an earlier version of this lab made and now teaches). Monitor state persists across emissions, runs and windows straddle chunk boundaries correctly, and an alarm **latches**: the extractor refuses input until you repair the source and explicitly recommission. Stick a detector: bits keep flowing while the boundary slams shut — a dead source outputs a beautiful constant.
 6. **The architecture** — where this sits in SP 800-90C, which stages the sibling demos own, and how a Bell-certified device-independent protocol can reduce device trust under its own assumptions. The linked e91 CHSH exhibit introduces the Bell test.
+7. **Challenge** — write a Python program that predicts when a health test notices a failed source.
 
 ### High entropy rate versus uniformity
 
 Exhibit 4 includes a separate 1,000-bit distribution model: vary a public zero prefix of length d while the remaining bits are independent and fair. It calculates min-entropy 1,000−d, entropy rate, and total variation distance 1−2⁻ᵈ. At d=10, the rate is 99% but distance from uniform is 1023/1024. An exhaustive small-distribution test checks the calculation and both endpoints. This is not a physical-source certificate, quantum implementation, or change to the existing 256-bit extractor.
 
 Related research: Jain, Mutreja and Roberts, [Certified Randomness with Optimal Rate](https://arxiv.org/abs/2609.38945), 30 September 2026 (preprint, quantum random oracle model). The example illustrates a distinction between guarantees; it does not reproduce or refute the paper. Secrecy also depends on adversary information: published beacon output is not a secret OTP.
+
+## Challenge: When Does the Test Notice?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six failed sources, each with the health test that watches it (RCT or APT), its cutoff and window, and the kind and strength of the failure | a list of six numbers: the samples until half of the devices have an alarm, or `0` for no alarm |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then simulates 1,001 devices with each failure and runs this page's own health tests on 2,048 samples of each device. A delay may be 1.25 times too long or too short.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks how fast long runs start, and how fast equal samples add up in a window. |
+| The starter, which answers `0` for everything | none | In every game two to four cases end with an alarm. |
+| A program that lets the APT count every sample | none | In every game a biased source meets the APT, which counts only samples equal to the first one. |
+| The best guess without the facts | fewer than 1 in 500 | The cases with an alarm are drawn first, and the 50 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The delay of the middle device is steady: a right formula loses to bad luck in fewer than 1 of 200,000 games.
+
+The rules of the game are in `src/challenge/when-does-it-alarm.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `quantum-entropy-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -72,9 +96,16 @@ npm run test:a11y  # axe WCAG 2.1 A/AA gate (both themes) + health-gate + respon
 - **Oracle and invariant tests:** the block min-entropy dynamic program proven equal to exhaustive enumeration over all sequences for n ≤ 10 across a bias/persistence grid, with its i.i.d. (n·H∞) and stuck (k = 0) reductions; RCT/APT monitors alarm at identical lifetime positions under every tested chunk split, including a cross-boundary run that per-chunk batch evaluation provably misses; alarms latch against healthy data; the LHL output-length solve honors its target ε and fails it at m+1; GF(2) linearity; exhaustive 2-universality at m = n = 3; exact debiasing; ~p(1−p) throughput; the debiaser-passes-bias-while-predictable failure; and fail-closed domain validation on the mathematical API.
 - **Browser gate:** `npm run build && npm run test:a11y` — zero axe-core WCAG 2.1 A/AA violations in **both** themes against the production build with every panel driven into its post-interaction states (including latched-alarm states); a semantic check that the latched health alarm disables extraction until repair + recommission; and no horizontal overflow at 320, 390, and 768 px. Enforced in CI before deploy.
 
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
 ## Performance
 
-Everything runs in-browser on 4,096-bit streams. The heaviest operation is a 256-row GF(2) Toeplitz matrix–vector multiply (~65k bit operations) plus a 511-bit seed draw — small enough that no workers or backend are involved.
+Everything runs in-browser on 4,096-bit streams. One game of the Challenge generates about 12 million samples, which takes up to a second. The heaviest operation is a 256-row GF(2) Toeplitz matrix–vector multiply (~65k bit operations) plus a 511-bit seed draw — small enough that no workers or backend are involved.
 
 ## System construction bridge
 
