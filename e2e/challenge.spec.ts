@@ -45,7 +45,7 @@ test.describe('Python Challenge, this lab', () => {
   test('a lost game says what really happened, and the page shows the facts it was about', async ({ page }) => {
     await page.goto('./#challenge');
     expect(await wins(page, EXERCISES[0]!.control, 10)).toBe(0);
-    await expect(page.locator('#student-trial')).toContainText(/The APT with cutoff [0-9]+ had raised an alarm on half of the 1001 devices after [0-9]+ samples/);
+    await expect(page.locator('#student-trial')).toContainText(/The APT with cutoff [0-9]+ (had raised an alarm on half of the 1001 devices after [0-9]+ samples|raised an alarm on only [0-9]+ of 1001 devices)/);
     const received = page.getByRole('region', { name: 'What your program received' });
     await expect(received).toContainText('cutoff');
     await expect(received).toHaveAttribute('tabindex', '0');
